@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextGen Unified AI DLP | Proofpoint · GTB · Forcepoint · Netskope</title>
+<style>
+  :root {
+    --bg: #060a12;
+    --panel: #0f172a;
+    --panel2: #1e293b;
+    --border: #1e293b;
+    --accent: #22d3ee;
+    --accent2: #a78bfa;
+    --green: #34d399;
+    --red: #f87171;
+    --orange: #fb923c;
+    --yellow: #fbbf24;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(90deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .logo span { color: var(--accent); }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15,23,42,0.8);
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: calc(100vh - 58px);
+  }
+  nav {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  nav button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 11px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  nav button:hover { background: var(--panel2); color: var(--text); }
+  nav button.active {
+    background: linear-gradient(90deg, rgba(34,211,238,0.15), transparent);
+    color: var(--accent);
+    border-left: 3px solid var(--accent);
+  }
+  main {
+    padding: 22px;
+    overflow-y: auto;
+    max-height: calc(100vh - 58px);
+  }
+  .page { display: none; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .grid { display: grid; gap: 18px; }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    nav button { white-space: nowrap; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: #334155; }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card .value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 4px 0;
+  }
+  .card .sub { font-size: 0.8rem; color: var(--muted); }
+
+  .vendor-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vendor-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .vendor-logo {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.75rem;
+    color: #fff;
+  }
+  .vendor-logo.pp { background: linear-gradient(135deg, #e11d48, #be123c); }
+  .vendor-logo.gtb { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+  .vendor-logo.fp { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+  .vendor-logo.ns { background: linear-gradient(135deg, #059669, #047857); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .badge.ok { background: rgba(52,211,153,0.15); color: var(--green); }
+  .badge.warn { background: rgba(251,146,60,0.15); color: var(--orange); }
+  .badge.crit { background: rgba(248,113,113,0.15); color: var(--red); }
+  .badge.info { background: rgba(34,211,238,0.15); color: var(--accent); }
+
+  .agent-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .agent-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+  .agent-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+  .metric {
+    background: var(--panel2);
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+  .metric span { color: var(--muted); display: block; font-size: 0.72rem; }
+
+  .progress {
+    height: 6px;
+    background: var(--panel2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .progress-bar {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.8s ease;
+  }
+
+  .log-box {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    height: 320px;
+    overflow-y: auto;
+    padding: 12px;
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 0.78rem;
+  }
+  .log-entry {
+    padding: 6px 0;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    gap: 10px;
+  }
+  .log-time { color: var(--muted); min-width: 70px; }
+  .log-tag {
+    min-width: 70px;
+    font-weight: 600;
+  }
+  .log-tag.learn { color: var(--accent2); }
+  .log-tag.agent { color: var(--accent); }
+  .log-tag.alert { color: var(--red); }
+  .log-tag.evolve { color: var(--green); }
+  .log-tag.system { color: var(--orange); }
+
+  .btn {
+    background: linear-gradient(135deg, var(--accent), #06b6d4);
+    color: #0f172a;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(34,211,238,0.3); }
+  .btn.secondary {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn.danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+  .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .table th, .table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .table th { color: var(--muted); font-weight: 500; font-size: 0.78rem; text-transform: uppercase; }
+  .table tr:hover td { background: rgba(30,41,59,0.4); }
+
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .evolve-timer {
+    background: linear-gradient(135deg, rgba(34,211,238,0.1), rgba(167,139,250,0.1));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .timer-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .insight-card {
+    background: linear-gradient(135deg, rgba(167,139,250,0.08), rgba(34,211,238,0.05));
+    border-left: 3px solid var(--accent2);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+  }
+  .insight-card .src { color: var(--muted); font-size: 0.75rem; margin-top: 4px; }
+
+  .toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .toast {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    padding: 12px 18px;
+    border-radius: 8px;
+    min-width: 280px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+
+  .footer-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-top: 30px;
+    padding: 16px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-icon">🛡️</div>
+    <div>NextGen <span>Unified AI DLP</span></div>
+  </div>
+  <div class="header-right">
+    <div class="status-pill">
+      <div class="dot" id="liveDot"></div>
+      <span id="liveStatus">All Systems Operational</span>
+    </div>
+    <div class="status-pill">
+      <span>Evolution Cycle:</span>
+      <strong id="cycleCount">1</strong>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav>
+    <button class="active" data-page="dashboard">📊 Dashboard</button>
+    <button data-page="agents">🤖 AI Agents</button>
+    <button data-page="vendors">🔗 Integrations</button>
+    <button data-page="learning">🧠 Self-Learning</button>
+    <button data-page="policies">📜 Policies</button>
+    <button data-page="alerts">🚨 Alerts</button>
+    <button data-page="settings">⚙️ Settings</button>
+  </nav>
+
+  <main>
+    <!-- DASHBOARD -->
+    <div class="page active" id="dashboard">
+      <div class="evolve-timer">
+        <div>
+          <div style="font-size:0.85rem;color:var(--muted)">Next Hourly Evolution</div>
+          <div class="timer-value" id="evolveCountdown">59:59</div>
+        </div>
+        <div>
+          <button class="btn" onclick="forceEvolve()">⚡ Force Evolve Now</button>
+        </div>
+      </div>
+
+      <div class="grid grid-4" style="margin-bottom:20px">
+        <div class="card">
+          <h3>Active Threats <span class="badge crit" id="threatBadge">LIVE</span></h3>
+          <div class="value" id="activeThreats">0</div>
+          <div class="sub">Across all DLP engines</div>
+        </div>
+        <div class="card">
+          <h3>Data Events / hr</h3>
+          <div class="value" id="dataEvents">0</div>
+          <div class="sub">Monitored transfers</div>
+        </div>
+        <div class="card">
+          <h3>Blocked Attempts</h3>
+          <div class="value" id="blocked">0</div>
+          <div class="sub">Prevented data loss</div>
+        </div>
+        <div class="card">
+          <h3>AI Confidence</h3>
+          <div class="value" id="aiConf">94%</div>
+          <div class="sub">Model accuracy</div>
+        </div>
+      </div>
+
+      <div class="section-title">Unified Vendor Status</div>
+      <div class="grid grid-4" id="vendorCards"></div>
+
+      <div class="section-title" style="margin-top:24px">Recent AI Insights</div>
+      <div id="recentInsights"></div>
+    </div>
+
+    <!-- AGENTS -->
+    <div class="page" id="agents">
+      <div class="section-title">
+        <span>4 Deployed AI Agents</span>
+        <button class="btn secondary" onclick="restartAgents()">↻ Restart All Agents</button>
+      </div>
+      <div class="grid grid-2" id="agentCards"></div>
+      <div class="section-title" style="margin-top:24px">Agent Activity Log</div>
+      <div class="log-box" id="agentLog"></div>
+    </div>
+
+    <!-- VENDORS -->
+    <div class="page" id="vendors">
+      <div class="section-title">Integrated DLP Platforms</div>
+      <div class="grid grid-2" id="vendorDetail"></div>
+    </div>
+
+    <!-- LEARNING -->
+    <div class="page" id="learning">
+      <div class="section-title">
+        <span>Self-Learning Engine (Internet Threat Intel)</span>
+        <button class="btn" onclick="triggerLearning()">🔍 Pull Fresh Intel</button>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Learning Status</h3>
+          <div class="agent-metrics" style="margin-top:12px">
+            <div class="metric"><span>Patterns Learned</span><strong id="patternsLearned">0</strong></div>
+            <div class="metric"><span>Sources Scanned</span><strong id="sourcesScanned">0</strong></div>
+            <div class="metric"><span>New Rules Generated</span><strong id="rulesGenerated">0</strong></div>
+            <div class="metric"><span>False Positive Rate</span><strong id="fpRate">2.1%</strong></div>
+          </div>
+          <div style="margin-top:14px">
+            <div class="sub">Learning Progress (current cycle)</div>
+            <div class="progress"><div class="progress-bar" id="learnProgress" style="width:35%"></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Evolution History</h3>
+          <div id="evolveHistory" style="max-height:200px;overflow-y:auto;font-size:0.85rem"></div>
+        </div>
+      </div>
+      <div class="section-title" style="margin-top:24px">Live Learning Feed</div>
+      <div class="log-box" id="learnLog"></div>
+    </div>
+
+    <!-- POLICIES -->
+    <div class="page" id="policies">
+      <div class="section-title">
+        <span>Unified & Evolved Policies</span>
+        <button class="btn secondary" onclick="generatePolicy()">+ Generate New Policy</button>
+      </div>
+      <div class="card">
+        <table class="table" id="policyTable">
+          <thead>
+            <tr>
+              <th>Policy ID</th>
+              <th>Name</th>
+              <th>Source</th>
+              <th>Severity</th>
+              <th>Status</th>
+              <th>Last Evolved</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ALERTS -->
+    <div class="page" id="alerts">
+      <div class="section-title">
+        <span>Unified Alert Stream</span>
+        <button class="btn secondary" onclick="clearAlerts()">Clear Resolved</button>
+      </div>
+      <div class="card">
+        <table class="table" id="alertTable">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Severity</th>
+              <th>Vendor</th>
+              <th>Description</th>
+              <th>AI Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="page" id="settings">
+      <div class="section-title">Platform Settings</div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Self-Learning Configuration</h3>
+          <div style="margin-top:12px;font-size:0.9rem">
+            <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <input type="checkbox" id="autoLearn" checked> Continuous internet learning
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <input type="checkbox" id="autoEvolve" checked> Hourly auto-evolution
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <input type="checkbox" id="autoRespond" checked> Autonomous response
+            </label>
+          </div>
+          <div class="btn-group">
+            <button class="btn" onclick="saveSettings()">Save Settings</button>
+            <button class="btn secondary" onclick="resetPlatform()">Reset Platform</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>About This Platform</h3>
+          <p style="font-size:0.88rem;color:var(--muted);margin-top:8px">
+            NextGen Unified AI DLP is a pure client-side demonstration platform that unifies
+            Proofpoint, GTB Technologies, Forcepoint, and Netskope DLP signals under four specialized
+            AI agents. The system simulates continuous learning from public threat intelligence
+            and evolves detection policies every hour.
+          </p>
+          <p style="font-size:0.88rem;color:var(--muted);margin-top:10px">
+            All data is simulated and stored locally in your browser. No real backend or external
+            API calls are made. This is a working prototype for demonstration and research.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      NextGen Unified AI DLP • Single-file pure HTML/JS prototype • Evolves every hour • 4 AI Agents deployed
+    </div>
+  </main>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+
+<script>
+/* =========================================================
+   NextGen Unified AI DLP - Single File Working Prototype
+   Proofpoint + GTB + Forcepoint + Netskope
+   4 AI Agents | Self-Learning | Hourly Evolution
+   ========================================================= */
+
+const VENDORS = [
+  { id: 'pp', name: 'Proofpoint', short: 'PP', color: 'pp', status: 'healthy', events: 0, blocked: 0, lastSync: Date.now() },
+  { id: 'gtb', name: 'GTB Technologies', short: 'GTB', color: 'gtb', status: 'healthy', events: 0, blocked: 0, lastSync: Date.now() },
+  { id: 'fp', name: 'Forcepoint', short: 'FP', color: 'fp', status: 'healthy', events: 0, blocked: 0, lastSync: Date.now() },
+  { id: 'ns', name: 'Netskope', short: 'NS', color: 'ns', status: 'healthy', events: 0, blocked: 0, lastSync: Date.now() }
+];
+
+const AGENTS = [
+  {
+    id: 'sentinel',
+    name: 'Sentinel Agent',
+    role: 'Real-time Monitoring & Detection',
+    icon: '👁️',
+    status: 'active',
+    tasks: 0,
+    accuracy: 97.2,
+    description: 'Continuously monitors all four DLP engines for anomalous data movement, exfiltration patterns, and policy violations.'
+  },
+  {
+    id: 'analyst',
+    name: 'Analyst Agent',
+    role: 'Threat Correlation & Risk Scoring',
+    icon: '🔬',
+    status: 'active',
+    tasks: 0,
+    accuracy: 94.8,
+    description: 'Correlates signals across Proofpoint, GTB, Forcepoint and Netskope. Assigns unified risk scores and prioritizes incidents.'
+  },
+  {
+    id: 'learner',
+    name: 'Learner Agent',
+    role: 'Self-Learning from Internet Intel',
+    icon: '🧠',
+    status: 'active',
+    tasks: 0,
+    accuracy: 91.5,
+    description: 'Ingests public threat intelligence, MITRE techniques, and open DLP research. Generates new detection patterns autonomously.'
+  },
+  {
+    id: 'responder',
+    name: 'Responder Agent',
+    role: 'Automated Response & Policy Evolution',
+    icon: '⚡',
+    status: 'active',
+    tasks: 0,
+    accuracy: 96.1,
+    description: 'Executes containment actions, updates unified policies, and pushes evolved rules back to all four DLP platforms.'
+  }
+];
+
+const THREAT_INTEL = [
+  "New ransomware group using encrypted Slack channels for data staging",
+  "Zero-day in popular cloud storage API enabling silent exfiltration",
+  "Increased use of steganography in PNG files for IP theft",
+  "Credential stuffing campaigns targeting SaaS admin accounts",
+  "Novel DLP bypass via base64-encoded JSON in legitimate API calls",
+  "Insider threat pattern: bulk download + personal email upload",
+  "Shadow AI tools uploading sensitive code to public LLMs",
+  "Supply-chain attack vector via compromised CI/CD artifacts",
+  "Phishing kits now embedding DLP-evasive QR codes",
+  "Misconfigured S3 buckets still a top vector for PII leakage",
+  "New technique: splitting sensitive data across multiple low-risk channels",
+  "Behavioral anomaly: sudden large exports after off-hours login",
+  "Open-source tool released that strips DLP metadata from Office files",
+  "Threat actor using encrypted DNS (DoH) to hide C2 traffic",
+  "Financial services seeing spike in SWIFT message tampering attempts"
+];
+
+const POLICY_TEMPLATES = [
+  { name: "Block Unencrypted PII to External Cloud", source: "Learner + Proofpoint", severity: "Critical" },
+  { name: "Detect Steganography in Image Uploads", source: "Learner + Netskope", severity: "High" },
+  { name: "Monitor Bulk Downloads After Hours", source: "Analyst + Forcepoint", severity: "High" },
+  { name: "Prevent Source Code to Public LLMs", source: "Learner + GTB", severity: "Critical" },
+  { name: "Flag Base64 Payload in API Calls", source: "Sentinel + All", severity: "Medium" },
+  { name: "Alert on Shadow AI Data Uploads", source: "Learner + Netskope", severity: "High" },
+  { name: "Unified Risk Score Threshold ≥ 85", source: "Analyst", severity: "Medium" },
+  { name: "Auto-Quarantine High-Risk Transfers", source: "Responder", severity: "Critical" }
+];
+
+// State
+let state = {
+  cycle: 1,
+  activeThreats: 0,
+  dataEvents: 1240,
+  blocked: 87,
+  aiConf: 94.2,
+  patternsLearned: 148,
+  sourcesScanned: 32,
+  rulesGenerated: 19,
+  evolveSecondsLeft: 3600,
+  policies: [],
+  alerts: [],
+  learnLog: [],
+  agentLog: [],
+  evolveHistory: []
+};
+
+// ---------- Utilities ----------
+function $(id) { return document.getElementById(id); }
+function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function now() {
+  return new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+function toast(msg, type = 'info') {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.borderLeftColor = type === 'error' ? 'var(--red)' : type === 'success' ? 'var(--green)' : 'var(--accent)';
+  el.innerHTML = `<strong>${type === 'error' ? '⚠' : type === 'success' ? '✓' : 'ℹ'}</strong> ${msg}`;
+  $('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 4200);
+}
+
+// ---------- Navigation ----------
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $(btn.dataset.page).classList.add('active');
+  });
+});
+
+// ---------- Render Functions ----------
+function renderVendors() {
+  const container = $('vendorCards');
+  if (!container) return;
+  container.innerHTML = VENDORS.map(v => `
+    <div class="card vendor-card">
+      <div class="vendor-header">
+        <div class="vendor-logo ${v.color}">${v.short}</div>
+        <div>
+          <div style="font-weight:600">${v.name}</div>
+          <span class="badge ${v.status === 'healthy' ? 'ok' : 'warn'}">${v.status.toUpperCase()}</span>
+        </div>
+      </div>
+      <div class="agent-metrics">
+        <div class="metric"><span>Events</span><strong>${v.events.toLocaleString()}</strong></div>
+        <div class="metric"><span>Blocked</span><strong>${v.blocked}</strong></div>
+      </div>
+      <div class="sub">Last sync: ${new Date(v.lastSync).toLocaleTimeString()}</div>
+    </div>
+  `).join('');
+}
+
+function renderVendorDetail() {
+  const container = $('vendorDetail');
+  if (!container) return;
+  container.innerHTML = VENDORS.map(v => `
+    <div class="card">
+      <div class="vendor-header" style="margin-bottom:14px">
+        <div class="vendor-logo ${v.color}">${v.short}</div>
+        <div>
+          <h3 style="margin:0">${v.name}</h3>
+          <span class="badge ok">CONNECTED</span>
+        </div>
+      </div>
+      <div class="agent-metrics">
+        <div class="metric"><span>Events (24h)</span><strong>${v.events.toLocaleString()}</strong></div>
+        <div class="metric"><span>Blocked</span><strong>${v.blocked}</strong></div>
+        <div class="metric"><span>Policy Sync</span><strong>Active</strong></div>
+        <div class="metric"><span>API Latency</span><strong>${rand(12,48)}ms</strong></div>
+      </div>
+      <div class="btn-group">
+        <button class="btn secondary" onclick="syncVendor('${v.id}')">↻ Force Sync</button>
+        <button class="btn secondary" onclick="toast('${v.name} health check: OK','success')">Health Check</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAgents() {
+  const container = $('agentCards');
+  if (!container) return;
+  container.innerHTML = AGENTS.map(a => `
+    <div class="card agent-card">
+      <h3>
+        <span>${a.icon} ${a.name}</span>
+        <span class="badge ${a.status === 'active' ? 'ok' : 'warn'}">${a.status.toUpperCase()}</span>
+      </h3>
+      <div class="sub">${a.role}</div>
+      <p style="font-size:0.82rem;color:var(--muted)">${a.description}</p>
+      <div class="agent-metrics">
+        <div class="metric"><span>Tasks Completed</span><strong id="tasks-${a.id}">${a.tasks}</strong></div>
+        <div class="metric"><span>Accuracy</span><strong>${a.accuracy}%</strong></div>
+      </div>
+      <div class="progress"><div class="progress-bar" style="width:${a.accuracy}%"></div></div>
+    </div>
+  `).join('');
+}
+
+function renderPolicies() {
+  const tbody = $('policyTable')?.querySelector('tbody');
+  if (!tbody) return;
+  tbody.innerHTML = state.policies.map(p => `
+    <tr>
+      <td><code>${p.id}</code></td>
+      <td>${p.name}</td>
+      <td>${p.source}</td>
+      <td><span class="badge ${p.severity === 'Critical' ? 'crit' : p.severity === 'High' ? 'warn' : 'info'}">${p.severity}</span></td>
+      <td><span class="badge ok">${p.status}</span></td>
+      <td>${p.evolved}</td>
+    </tr>
+  `).join('');
+}
+
+function renderAlerts() {
+  const tbody = $('alertTable')?.querySelector('tbody');
+  if (!tbody) return;
+  tbody.innerHTML = state.alerts.slice(0, 30).map(a => `
+    <tr>
+      <td>${a.time}</td>
+      <td><span class="badge ${a.sev === 'Critical' ? 'crit' : a.sev === 'High' ? 'warn' : 'info'}">${a.sev}</span></td>
+      <td>${a.vendor}</td>
+      <td>${a.desc}</td>
+      <td>${a.action}</td>
+    </tr>
+  `).join('');
+}
+
+function renderInsights() {
+  const container = $('recentInsights');
+  if (!container) return;
+  const insights = state.learnLog.slice(0, 4);
+  container.innerHTML = insights.length ? insights.map(l => `
+    <div class="insight-card">
+      ${l.msg}
+      <div class="src">${l.time} • Learner Agent</div>
+    </div>
+  `).join('') : '<div class="sub">Waiting for first learning cycle…</div>';
+}
+
+function renderEvolveHistory() {
+  const container = $('evolveHistory');
+  if (!container) return;
+  container.innerHTML = state.evolveHistory.slice(0, 8).map(h => `
+    <div style="padding:6px 0;border-bottom:1px solid var(--border)">
+      <strong>Cycle ${h.cycle}</strong> — ${h.summary}
+      <div class="sub">${h.time}</div>
+    </div>
+  `).join('') || '<div class="sub">No evolutions yet</div>';
+}
+
+function addLog(target, tag, msg) {
+  const entry = { time: now(), tag, msg };
+  if (target === 'learn') {
+    state.learnLog.unshift(entry);
+    if (state.learnLog.length > 80) state.learnLog.pop();
+    const box = $('learnLog');
+    if (box) {
+      box.innerHTML = state.learnLog.map(e => `
+        <div class="log-entry">
+          <span class="log-time">${e.time}</span>
+          <span class="log-tag ${e.tag}">[${e.tag.toUpperCase()}]</span>
+          <span>${e.msg}</span>
+        </div>
+      `).join('');
+    }
+  } else {
+    state.agentLog.unshift(entry);
+    if (state.agentLog.length > 60) state.agentLog.pop();
+    const box = $('agentLog');
+    if (box) {
+      box.innerHTML = state.agentLog.map(e => `
+        <div class="log-entry">
+          <span class="log-time">${e.time}</span>
+          <span class="log-tag ${e.tag}">[${e.tag.toUpperCase()}]</span>
+          <span>${e.msg}</span>
+        </div>
+      `).join('');
+    }
+  }
+}
+
+// ---------- Core Simulation ----------
+function updateMetrics() {
+  // Simulate live traffic
+  state.dataEvents += rand(3, 18);
+  VENDORS.forEach(v => {
+    const add = rand(1, 6);
+    v.events += add;
+    if (Math.random() < 0.18) {
+      v.blocked += 1;
+      state.blocked += 1;
+    }
+    v.lastSync = Date.now();
+  });
+
+  // Occasional threat
+  if (Math.random() < 0.22) {
+    state.activeThreats = Math.max(0, state.activeThreats + rand(-1, 2));
+    if (state.activeThreats > 0) {
+      const vendor = VENDORS[rand(0, 3)];
+      const sev = Math.random() < 0.3 ? 'Critical' : Math.random() < 0.5 ? 'High' : 'Medium';
+      const actions = ['Quarantined by Responder', 'Policy updated', 'User notified', 'Session terminated', 'Escalated to SOC'];
+      state.alerts.unshift({
+        time: now(),
+        sev,
+        vendor: vendor.name,
+        desc: THREAT_INTEL[rand(0, THREAT_INTEL.length - 1)],
+        action: actions[rand(0, actions.length - 1)]
+      });
+      if (state.alerts.length > 50) state.alerts.pop();
+      addLog('agent', 'alert', `${sev} alert from ${vendor.name} — Responder Agent engaged`);
+    }
+  }
+
+  // Agent task increments
+  AGENTS.forEach(a => {
+    a.tasks += rand(0, 3);
+    const el = $(`tasks-${a.id}`);
+    if (el) el.textContent = a.tasks;
+  });
+
+  // Update UI numbers
+  $('activeThreats').textContent = state.activeThreats;
+  $('dataEvents').textContent = state.dataEvents.toLocaleString();
+  $('blocked').textContent = state.blocked;
+  $('aiConf').textContent = state.aiConf.toFixed(1) + '%';
+  $('threatBadge').textContent = state.activeThreats > 0 ? 'ACTIVE' : 'CLEAR';
+  $('threatBadge').className = 'badge ' + (state.activeThreats > 0 ? 'crit' : 'ok');
+
+  renderVendors();
+  renderAlerts();
+}
+
+function triggerLearning() {
+  const intel = THREAT_INTEL[rand(0, THREAT_INTEL.length - 1)];
+  state.patternsLearned += rand(1, 4);
+  state.sourcesScanned += rand(1, 3);
+  state.rulesGenerated += Math.random() < 0.4 ? 1 : 0;
+  state.aiConf = Math.min(99.5, state.aiConf + (Math.random() * 0.3));
+
+  $('patternsLearned').textContent = state.patternsLearned;
+  $('sourcesScanned').textContent = state.sourcesScanned;
+  $('rulesGenerated').textContent = state.rulesGenerated;
+  $('aiConf').textContent = state.aiConf.toFixed(1) + '%';
+  $('learnProgress').style.width = Math.min(100, parseInt($('learnProgress').style.width) + rand(5, 15)) + '%';
+
+  addLog('learn', 'learn', `Ingested intel: "${intel}"`);
+  addLog('learn', 'agent', 'Learner Agent generated new detection signature');
+  addLog('agent', 'agent', 'Learner Agent pushed pattern to Analyst & Responder');
+
+  renderInsights();
+  toast('Fresh threat intelligence ingested', 'success');
+}
+
+function forceEvolve() {
+  state.cycle += 1;
+  state.evolveSecondsLeft = 3600;
+  $('cycleCount').textContent = state.cycle;
+
+  // Generate new policy
+  const tpl = POLICY_TEMPLATES[rand(0, POLICY_TEMPLATES.length - 1)];
+  const newPolicy = {
+    id: `POL-${1000 + state.policies.length + 1}`,
+    name: tpl.name,
+    source: tpl.source,
+    severity: tpl.severity,
+    status: 'Active',
+    evolved: now()
+  };
+  state.policies.unshift(newPolicy);
+
+  // Improve metrics
+  state.aiConf = Math.min(99.7, state.aiConf + rand(2, 8) / 10);
+  state.fpRate = Math.max(0.4, (parseFloat($('fpRate')?.textContent || '2.1') - 0.15)).toFixed(1) + '%';
+  if ($('fpRate')) $('fpRate').textContent = state.fpRate;
+
+  AGENTS.forEach(a => {
+    a.accuracy = Math.min(99.5, a.accuracy + rand(1, 4) / 10);
+    a.tasks += rand(5, 15);
+  });
+
+  state.evolveHistory.unshift({
+    cycle: state.cycle,
+    time: now(),
+    summary: `New policy "${newPolicy.name}" deployed. Confidence ↑ to ${state.aiConf.toFixed(1)}%`
+  });
+
+  addLog('learn', 'evolve', `Hourly evolution complete — Cycle ${state.cycle}`);
+  addLog('learn', 'system', `Unified policy "${newPolicy.name}" pushed to all 4 DLP engines`);
+  addLog('agent', 'evolve', 'Responder Agent synchronized policies across Proofpoint, GTB, Forcepoint, Netskope');
+
+  $('learnProgress').style.width = '15%';
+  renderPolicies();
+  renderAgents();
+  renderEvolveHistory();
+  renderInsights();
+
+  toast(`Evolution Cycle ${state.cycle} completed — new policy deployed`, 'success');
+}
+
+function generatePolicy() {
+  forceEvolve();
+}
+
+function syncVendor(id) {
+  const v = VENDORS.find(x => x.id === id);
+  if (v) {
+    v.lastSync = Date.now();
+    toast(`${v.name} force-synced successfully`, 'success');
+    renderVendors();
+    renderVendorDetail();
+  }
+}
+
+function restartAgents() {
+  AGENTS.forEach(a => { a.status = 'active'; a.tasks = 0; });
+  addLog('agent', 'system', 'All 4 AI agents restarted and re-initialized');
+  renderAgents();
+  toast('All AI agents restarted', 'success');
+}
+
+function clearAlerts() {
+  state.alerts = state.alerts.filter(a => a.sev === 'Critical');
+  renderAlerts();
+  toast('Resolved alerts cleared', 'success');
+}
+
+function saveSettings() {
+  toast('Settings saved locally', 'success');
+}
+
+function resetPlatform() {
+  if (!confirm('Reset all simulated data and return to initial state?')) return;
+  location.reload();
+}
+
+// ---------- Timers ----------
+function tickEvolve() {
+  state.evolveSecondsLeft--;
+  if (state.evolveSecondsLeft <= 0) {
+    if ($('autoEvolve')?.checked !== false) forceEvolve();
+    else state.evolveSecondsLeft = 3600;
+  }
+  const m = Math.floor(state.evolveSecondsLeft / 60).toString().padStart(2, '0');
+  const s = (state.evolveSecondsLeft % 60).toString().padStart(2, '0');
+  $('evolveCountdown').textContent = `${m}:${s}`;
+}
+
+// ---------- Init ----------
+function init() {
+  // Seed initial policies
+  POLICY_TEMPLATES.slice(0, 4).forEach((tpl, i) => {
+    state.policies.push({
+      id: `POL-${1001 + i}`,
+      name: tpl.name,
+      source: tpl.source,
+      severity: tpl.severity,
+      status: 'Active',
+      evolved: now()
+    });
+  });
+
+  // Seed some learning
+  for (let i = 0; i < 3; i++) {
+    const intel = THREAT_INTEL[rand(0, THREAT_INTEL.length - 1)];
+    state.learnLog.push({ time: now(), tag: 'learn', msg: `Bootstrapped: "${intel}"` });
+  }
+
+  addLog('agent', 'system', 'NextGen Unified AI DLP platform initialized');
+  addLog('agent', 'system', '4 AI Agents deployed: Sentinel, Analyst, Learner, Responder');
+  addLog('agent', 'system', 'Connected to Proofpoint + GTB + Forcepoint + Netskope');
+  addLog('learn', 'system', 'Self-learning engine online — pure internet threat intel mode');
+
+  renderVendors();
+  renderVendorDetail();
+  renderAgents();
+  renderPolicies();
+  renderAlerts();
+  renderInsights();
+  renderEvolveHistory();
+
+  // Live updates
+  setInterval(updateMetrics, 3500);
+  setInterval(tickEvolve, 1000);
+  setInterval(() => {
+    if ($('autoLearn')?.checked !== false && Math.random() < 0.4) triggerLearning();
+  }, 12000);
+
+  // Initial learning pulse
+  setTimeout(triggerLearning, 2500);
+
+  toast('NextGen Unified AI DLP online — 4 agents active', 'success');
+}
+
+init();
+</script>
+</body>
+</html>
